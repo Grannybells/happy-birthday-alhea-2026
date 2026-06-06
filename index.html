@@ -293,6 +293,36 @@
             pointer-events: all;
         }
 
+        /* ── Separators ── */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 6px 32px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .section-divider.visible {
+            opacity: 1;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(to right, transparent, #e07090, transparent);
+        }
+
+        .section-divider span {
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            color: #e07090;
+            filter: drop-shadow(0 0 4px rgba(224, 112, 144, 0.5));
+        }
+
         #envelopeImg {
             width: min(520px, 90vw);
             cursor: pointer;
@@ -344,7 +374,7 @@
             max-height: 88vh;
             overflow-y: auto;
             border-radius: 3px;
-            padding: 60px 58px 54px;
+            padding: 32px 36px 30px;
             background-image: url('photos/paper.jpg');
             background-size: cover;
             background-position: center;
@@ -364,13 +394,6 @@
             transform: scale(1) rotate(-1deg);
         }
 
-        .letter-date {
-            text-align: right;
-            font-size: 20px;
-            opacity: 0.65;
-            margin-bottom: 28px;
-        }
-
         .letter-greeting {
             font-size: 24px;
             font-weight: 600;
@@ -379,19 +402,19 @@
 
         .letter-body p {
             font-size: 20px;
-            line-height: 1.5;
-            margin-bottom: 14px;
+            line-height: 1.25;
+            margin-bottom: 10px;
             opacity: 0.85;
         }
 
         .letter-closing {
-            margin-top: 28px;
+            margin-top: 20px;
             font-size: 20px;
-            line-height: 1.9;
+            line-height: 1.25;
         }
 
         .letter-signature {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 600;
             margin-top: 6px;
         }
@@ -523,10 +546,14 @@
         <div class="carousel-row" id="row2"></div>
     </section>
 
+    <div class="section-divider" id="divider1"><span>🌸 ✦ 🌸 ✦ 🌸</span></div>
+
     <section class="envelope-section" id="envelopeSection">
         <img id="envelopeImg" src="envelope/1e.png" alt="envelope" draggable="false">
         <p id="envelopeHint">Click the envelope to open the letter</p>
     </section>
+
+    <div class="section-divider" id="divider2"><span>💕 ✦ 💕 ✦ 💕</span></div>
 
     <section class="footer-section" id="footerSection">
         <p class="footer-name">Created By yours truly, Gran Zulueta</p>
@@ -544,16 +571,16 @@
 
     <div id="envelopeDialog">
         <div class="dialog-box">
-            <div class="letter-date">06.08.26</div>
             <div class="letter-greeting">Dear Alhea,</div>
             <div class="letter-body">
                 <p>Happy birthday to my favorite and my most loved person! Thank you for everything. Thank you for letting me love you.</p>
-                <p>I never thought I would meet someone like you, but I’m so glad I did. You came into my life and made everything feel so much better. That's really special, and I appreciate it.</p>
+                <p>I never thought I would meet someone like you, but I'm so glad I did. You came into my life and made everything feel so much better. That's really special, and I appreciate it.</p>
+                <p>I wish you all the best. May you be successful in everything you do and may you achieve every single one of your dreams. You deserve the world, and I'll be here cheering you on every step of the way.</p>
                 <p>I hope you enjoy my small gift for you. But more than anything, I hope this day reminds you how deeply you are loved.</p>
             </div>
             <div class="letter-closing">
                 <p>I love you, Alhea.</p>
-                <p class="letter-signature">— IT boi, Granny🌸</p>
+                <p class="letter-signature">From your IT boi, Granny :)</p>
             </div>
         </div>
     </div>
@@ -818,13 +845,15 @@
                         document.querySelector('.carousel-section').classList.add('visible');
                         document.getElementById('envelopeSection').classList.add('visible');
                         document.getElementById('footerSection').classList.add('visible');
+                        document.getElementById('divider1').classList.add('visible');
+                        document.getElementById('divider2').classList.add('visible');
                         document.body.style.overflow = 'auto';
                         document.getElementById('scrollHint').classList.add('visible');
-                    }, 5000);
+                    }, 2800);
                 }
 
-                if (burstTriggered && timestamp - burstStartTime < 6000 && timestamp - lastSpawnTime > 140) {
-                    spawnFlowers(24);
+                if (burstTriggered && timestamp - burstStartTime < 2500 && timestamp - lastSpawnTime > 140) {
+                    spawnFlowers(10);
                     lastSpawnTime = timestamp;
                 }
 
